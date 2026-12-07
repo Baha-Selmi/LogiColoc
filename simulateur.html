@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Simulateur LogiColoc : calculez la part de loyer et de charges de chaque colocataire.">
+  <title>Simulateur de colocation — LogiColoc</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#contenu" class="lien-evitement">Aller au contenu</a>
+
+  <!-- ===================== EN-TÊTE / NAVIGATION ===================== -->
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-lc sticky-top" aria-label="Navigation principale">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <span class="logo-icone" aria-hidden="true"><i class="bi bi-house-heart-fill"></i></span>
+          <span class="nom-marque">Logi<span class="accent">Coloc</span></span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu-principal"
+                aria-controls="menu-principal" aria-expanded="false" aria-label="Ouvrir le menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu-principal">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+            <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+            <li class="nav-item"><a class="nav-link" href="annonces.html">Annonces</a></li>
+            <li class="nav-item"><a class="nav-link" href="simulateur.html">Simulateur</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+            <li class="nav-item">
+              <a class="nav-link lien-favoris" href="favoris.html">
+                <i class="bi bi-heart-fill text-danger" aria-hidden="true"></i> Favoris
+                <span class="badge rounded-pill compteur-favoris ms-1">0</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <div class="entete-page">
+      <div class="container">
+        <h1><i class="bi bi-calculator me-2" aria-hidden="true"></i>Simulateur de colocation</h1>
+        <p>Répartissez équitablement le loyer et les charges : le calcul se met à jour en direct.</p>
+      </div>
+    </div>
+
+    <div class="section pt-4 pt-lg-5">
+      <div class="container">
+        <div class="row g-4">
+          <!-- ===================== SAISIE ===================== -->
+          <section class="col-lg-7" aria-labelledby="titre-saisie">
+            <form id="form-simulateur" class="carte-simulateur" novalidate>
+              <h2 id="titre-saisie" class="mb-4">Vos dépenses mensuelles</h2>
+
+              <div class="mb-4">
+                <label for="sim-loyer" class="form-label fw-semibold">
+                  <i class="bi bi-house-door me-1 text-primary" aria-hidden="true"></i>Loyer total
+                </label>
+                <div class="input-group has-validation">
+                  <input type="number" id="sim-loyer" class="form-control form-control-lg" min="0" step="10" value="900" inputmode="decimal" aria-describedby="erreur-loyer">
+                  <span class="input-group-text">TND</span>
+                  <div id="erreur-loyer" class="invalid-feedback">Le loyer doit être un nombre positif.</div>
+                </div>
+              </div>
+
+              <fieldset class="mb-4">
+                <legend class="form-label fw-semibold fs-6">Charges mensuelles</legend>
+                <div class="row g-3">
+                  <div class="col-sm-4">
+                    <label for="sim-eau" class="form-label small"><i class="bi bi-droplet me-1 text-primary" aria-hidden="true"></i>Eau (SONEDE)</label>
+                    <div class="input-group has-validation">
+                      <input type="number" id="sim-eau" class="form-control" min="0" step="1" value="20" inputmode="decimal" aria-describedby="erreur-eau">
+                      <span class="input-group-text">TND</span>
+                      <div id="erreur-eau" class="invalid-feedback">Montant positif attendu.</div>
+                    </div>
+                  </div>
+                  <div class="col-sm-4">
+                    <label for="sim-elec" class="form-label small"><i class="bi bi-lightning-charge me-1 text-primary" aria-hidden="true"></i>Électricité (STEG)</label>
+                    <div class="input-group has-validation">
+                      <input type="number" id="sim-elec" class="form-control" min="0" step="1" value="60" inputmode="decimal" aria-describedby="erreur-elec">
+                      <span class="input-group-text">TND</span>
+                      <div id="erreur-elec" class="invalid-feedback">Montant positif attendu.</div>
+                    </div>
+                  </div>
+                  <div class="col-sm-4">
+                    <label for="sim-internet" class="form-label small"><i class="bi bi-wifi me-1 text-primary" aria-hidden="true"></i>Internet</label>
+                    <div class="input-group has-validation">
+                      <input type="number" id="sim-internet" class="form-control" min="0" step="1" value="45" inputmode="decimal" aria-describedby="erreur-internet">
+                      <span class="input-group-text">TND</span>
+                      <div id="erreur-internet" class="invalid-feedback">Montant positif attendu.</div>
+                    </div>
+                  </div>
+                </div>
+                <p class="form-text mb-0">Astuce : les factures STEG arrivent tous les 2 mois et SONEDE tous les 3 mois ; divisez-les pour obtenir un montant mensuel.</p>
+              </fieldset>
+
+              <div class="mb-4">
+                <p class="form-label fw-semibold" id="label-colocs">
+                  <i class="bi bi-people me-1 text-primary" aria-hidden="true"></i>Nombre de colocataires
+                </p>
+                <div class="compteur-colocs" role="group" aria-labelledby="label-colocs">
+                  <button type="button" class="btn btn-outline-primary" id="moins-colocs" aria-label="Retirer un colocataire">
+                    <i class="bi bi-dash-lg" aria-hidden="true"></i>
+                  </button>
+                  <output id="sim-colocs" aria-live="polite">3</output>
+                  <button type="button" class="btn btn-outline-primary" id="plus-colocs" aria-label="Ajouter un colocataire">
+                    <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                  </button>
+                  <span class="text-muted-lc small">(de 2 à 8)</span>
+                </div>
+              </div>
+
+              <button type="button" id="sim-reinitialiser" class="btn btn-outline-primary rounded-pill">
+                <i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i> Réinitialiser
+              </button>
+            </form>
+          </section>
+
+          <!-- ===================== RÉSULTAT ===================== -->
+          <section class="col-lg-5" aria-labelledby="titre-resultat">
+            <div class="carte-simulateur resultat-simulateur">
+              <h2 id="titre-resultat" class="mb-1">Part de chaque colocataire</h2>
+              <p class="mb-2 opacity-75">par mois, charges comprises</p>
+              <p class="part-personne mb-0" id="res-part" aria-live="polite">341,667 TND</p>
+
+              <ul class="detail-calcul">
+                <li><span>Loyer par personne</span><span id="res-loyer-pers">—</span></li>
+                <li><span>Charges par personne</span><span id="res-charges-pers">—</span></li>
+                <li><span>Total des charges</span><span id="res-charges">—</span></li>
+                <li class="total"><span>Total mensuel du logement</span><span id="res-total">—</span></li>
+              </ul>
+
+              <p class="small mb-2 fw-semibold">Répartition des dépenses</p>
+              <div class="barre-repartition" role="img" id="barre-repartition" aria-label="Répartition des dépenses">
+                <span class="couleur-loyer" id="part-loyer"></span>
+                <span class="couleur-eau" id="part-eau"></span>
+                <span class="couleur-elec" id="part-elec"></span>
+                <span class="couleur-internet" id="part-internet"></span>
+              </div>
+              <div class="legende-repartition">
+                <span><i class="couleur-loyer"></i>Loyer</span>
+                <span><i class="couleur-eau"></i>Eau</span>
+                <span><i class="couleur-elec"></i>Électricité</span>
+                <span><i class="couleur-internet"></i>Internet</span>
+              </div>
+
+              <hr class="border-light opacity-25 my-4">
+              <p class="mb-0">
+                Sur une année universitaire (10 mois), chaque colocataire paiera environ
+                <strong id="res-annee" class="text-warning">—</strong>.
+              </p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================== PIED DE PAGE ===================== -->
+  <footer class="footer-lc">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <p class="logo-footer mb-2">Logi<span>Coloc</span></p>
+          <p class="mb-0">La plateforme de logement et de colocation pensée pour les étudiants en Tunisie.</p>
+        </div>
+        <nav class="col-6 col-lg-3" aria-label="Liens du pied de page">
+          <h2>Navigation</h2>
+          <ul>
+            <li><a href="annonces.html">Annonces</a></li>
+            <li><a href="simulateur.html">Simulateur</a></li>
+            <li><a href="favoris.html">Mes favoris</a></li>
+            <li><a href="contact.html">Contact &amp; FAQ</a></li>
+          </ul>
+        </nav>
+        <div class="col-6 col-lg-4">
+          <h2>Nous joindre</h2>
+          <ul>
+            <li><i class="bi bi-geo-alt me-2" aria-hidden="true"></i>Avenue Habib Bourguiba, Sousse</li>
+            <li><i class="bi bi-envelope me-2" aria-hidden="true"></i>contact@logicoloc.tn</li>
+            <li><i class="bi bi-telephone me-2" aria-hidden="true"></i>73 000 000</li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-bas text-center mb-0">© <span id="annee">2026</span> LogiColoc — Mini-projet universitaire. Photos : Unsplash.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/favoris.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/simulateur.js"></script>
+</body>
+</html>

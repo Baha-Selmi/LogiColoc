@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Détail d'un logement étudiant LogiColoc : photos, description, équipements et prix.">
+  <title>Détail du logement — LogiColoc</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#contenu" class="lien-evitement">Aller au contenu</a>
+
+  <!-- ===================== EN-TÊTE / NAVIGATION ===================== -->
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-lc sticky-top" aria-label="Navigation principale">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <span class="logo-icone" aria-hidden="true"><i class="bi bi-house-heart-fill"></i></span>
+          <span class="nom-marque">Logi<span class="accent">Coloc</span></span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu-principal"
+                aria-controls="menu-principal" aria-expanded="false" aria-label="Ouvrir le menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu-principal">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+            <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+            <li class="nav-item"><a class="nav-link" href="annonces.html">Annonces</a></li>
+            <li class="nav-item"><a class="nav-link" href="simulateur.html">Simulateur</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+            <li class="nav-item">
+              <a class="nav-link lien-favoris" href="favoris.html">
+                <i class="bi bi-heart-fill text-danger" aria-hidden="true"></i> Favoris
+                <span class="badge rounded-pill compteur-favoris ms-1">0</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <!-- En-tête rempli par main.js selon l'identifiant présent dans l'URL -->
+    <div class="entete-page">
+      <div class="container">
+        <nav aria-label="Fil d'Ariane">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="index.html">Accueil</a></li>
+            <li class="breadcrumb-item"><a href="annonces.html">Annonces</a></li>
+            <li class="breadcrumb-item active text-truncate" aria-current="page" id="fil-ariane-actuel">Logement</li>
+          </ol>
+        </nav>
+        <h1 id="titre-logement">Chargement du logement…</h1>
+        <p id="lieu-logement"></p>
+      </div>
+    </div>
+
+    <div class="section pt-4 pt-lg-5">
+      <div class="container">
+        <!-- Carrousel, description, équipements, prix : générés par main.js -->
+        <div id="detail-logement"></div>
+      </div>
+    </div>
+
+    <!-- Logements similaires (même ville), masqué s'il n'y en a pas -->
+    <section id="section-similaires" class="section section-alt d-none" aria-labelledby="titre-similaires">
+      <div class="container">
+        <h2 id="titre-similaires" class="h3 mb-4">Autres logements à <span id="ville-similaires"></span></h2>
+        <div id="logements-similaires" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== PIED DE PAGE ===================== -->
+  <footer class="footer-lc">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <p class="logo-footer mb-2">Logi<span>Coloc</span></p>
+          <p class="mb-0">La plateforme de logement et de colocation pensée pour les étudiants en Tunisie.</p>
+        </div>
+        <nav class="col-6 col-lg-3" aria-label="Liens du pied de page">
+          <h2>Navigation</h2>
+          <ul>
+            <li><a href="annonces.html">Annonces</a></li>
+            <li><a href="simulateur.html">Simulateur</a></li>
+            <li><a href="favoris.html">Mes favoris</a></li>
+            <li><a href="contact.html">Contact &amp; FAQ</a></li>
+          </ul>
+        </nav>
+        <div class="col-6 col-lg-4">
+          <h2>Nous joindre</h2>
+          <ul>
+            <li><i class="bi bi-geo-alt me-2" aria-hidden="true"></i>Avenue Habib Bourguiba, Sousse</li>
+            <li><i class="bi bi-envelope me-2" aria-hidden="true"></i>contact@logicoloc.tn</li>
+            <li><i class="bi bi-telephone me-2" aria-hidden="true"></i>73 000 000</li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-bas text-center mb-0">© <span id="annee">2026</span> LogiColoc — Mini-projet universitaire. Photos : Unsplash.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/favoris.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

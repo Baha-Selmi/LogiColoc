@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="LogiColoc : trouvez un logement ou une colocation étudiante à Tunis, Sousse, Monastir, Sfax et Kairouan.">
+  <title>LogiColoc — Logement et colocation étudiante en Tunisie</title>
+
+  <!-- Bootstrap 5, Bootstrap Icons et police Poppins (CDN) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+  <!-- Feuille de style du site -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#contenu" class="lien-evitement">Aller au contenu</a>
+
+  <!-- ===================== EN-TÊTE / NAVIGATION ===================== -->
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-lc sticky-top" aria-label="Navigation principale">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <span class="logo-icone" aria-hidden="true"><i class="bi bi-house-heart-fill"></i></span>
+          <span class="nom-marque">Logi<span class="accent">Coloc</span></span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu-principal"
+                aria-controls="menu-principal" aria-expanded="false" aria-label="Ouvrir le menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu-principal">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+            <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+            <li class="nav-item"><a class="nav-link" href="annonces.html">Annonces</a></li>
+            <li class="nav-item"><a class="nav-link" href="simulateur.html">Simulateur</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+            <li class="nav-item">
+              <a class="nav-link lien-favoris" href="favoris.html">
+                <i class="bi bi-heart-fill text-danger" aria-hidden="true"></i> Favoris
+                <span class="badge rounded-pill compteur-favoris ms-1">0</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <!-- ===================== HERO + RECHERCHE RAPIDE ===================== -->
+    <section class="hero" aria-labelledby="titre-hero">
+      <div class="container">
+        <div class="row align-items-center g-4 g-lg-5">
+          <div class="col-lg-7">
+            <h1 id="titre-hero">Votre logement étudiant, <span class="accent">sans stress</span>.</h1>
+            <p class="lead mt-3">
+              Studios, appartements et chambres en colocation près de votre faculté à Tunis, Sousse,
+              Monastir, Sfax et Kairouan. Comparez, simulez votre budget et contactez les propriétaires.
+            </p>
+            <div class="hero-chiffres">
+              <div><strong id="chiffre-annonces">18</strong><span>annonces vérifiées</span></div>
+              <div><strong>5</strong><span>villes universitaires</span></div>
+              <div><strong id="chiffre-prix-min">180 TND</strong><span>loyer le plus bas</span></div>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <form id="form-recherche" class="carte-recherche" aria-labelledby="titre-recherche">
+              <h2 id="titre-recherche" class="mb-3"><i class="bi bi-search me-2" aria-hidden="true"></i>Recherche rapide</h2>
+              <div class="mb-3">
+                <label for="recherche-ville" class="form-label">Ville</label>
+                <select id="recherche-ville" name="ville" class="form-select" data-villes>
+                  <option value="">Toutes les villes</option>
+                </select>
+              </div>
+              <div class="row g-3 mb-4">
+                <div class="col-sm-6">
+                  <label for="recherche-budget" class="form-label">Budget max (TND/mois)</label>
+                  <input type="number" id="recherche-budget" name="budget" class="form-control" min="100" max="2000" step="50" placeholder="Ex. : 500">
+                </div>
+                <div class="col-sm-6">
+                  <label for="recherche-chambres" class="form-label">Chambres</label>
+                  <select id="recherche-chambres" name="chambres" class="form-select">
+                    <option value="">Peu importe</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3 et +</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-accent w-100 rounded-pill py-2">
+                <i class="bi bi-search me-1" aria-hidden="true"></i> Rechercher
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ANNONCES À LA UNE ===================== -->
+    <section class="section" aria-labelledby="titre-une">
+      <div class="container">
+        <div class="text-center">
+          <h2 id="titre-une" class="section-titre trait-accent">Annonces à la une</h2>
+          <p class="section-sous-titre mt-3">Une sélection de logements bien placés et au bon prix, dans chaque ville.</p>
+        </div>
+        <!-- Cartes générées par main.js -->
+        <div id="annonces-une" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4"></div>
+        <div class="text-center mt-5">
+          <a href="annonces.html" class="btn btn-primary rounded-pill px-4 py-2">
+            Voir toutes les annonces <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== COMMENT ÇA MARCHE ===================== -->
+    <section class="section section-alt" aria-labelledby="titre-etapes">
+      <div class="container">
+        <div class="text-center">
+          <h2 id="titre-etapes" class="section-titre trait-accent">Comment ça marche ?</h2>
+          <p class="section-sous-titre mt-3">Trouver votre futur chez-vous en quatre étapes simples.</p>
+        </div>
+        <ol class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4 list-unstyled">
+          <li class="col">
+            <div class="etape">
+              <span class="etape-numero" aria-hidden="true">1</span>
+              <div class="etape-icone"><i class="bi bi-search" aria-hidden="true"></i></div>
+              <h3>Recherchez</h3>
+              <p class="text-muted-lc mb-0">Filtrez par ville, budget et nombre de chambres.</p>
+            </div>
+          </li>
+          <li class="col">
+            <div class="etape">
+              <span class="etape-numero" aria-hidden="true">2</span>
+              <div class="etape-icone"><i class="bi bi-heart" aria-hidden="true"></i></div>
+              <h3>Sauvegardez</h3>
+              <p class="text-muted-lc mb-0">Ajoutez vos coups de cœur en favoris pour les comparer.</p>
+            </div>
+          </li>
+          <li class="col">
+            <div class="etape">
+              <span class="etape-numero" aria-hidden="true">3</span>
+              <div class="etape-icone"><i class="bi bi-calculator" aria-hidden="true"></i></div>
+              <h3>Simulez</h3>
+              <p class="text-muted-lc mb-0">Calculez la part de loyer et de charges de chaque colocataire.</p>
+            </div>
+          </li>
+          <li class="col">
+            <div class="etape">
+              <span class="etape-numero" aria-hidden="true">4</span>
+              <div class="etape-icone"><i class="bi bi-chat-dots" aria-hidden="true"></i></div>
+              <h3>Contactez</h3>
+              <p class="text-muted-lc mb-0">Envoyez votre demande et organisez une visite.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== VILLES ===================== -->
+    <section class="section" aria-labelledby="titre-villes">
+      <div class="container">
+        <div class="text-center">
+          <h2 id="titre-villes" class="section-titre trait-accent">Explorer par ville</h2>
+          <p class="section-sous-titre mt-3">Cinq grandes villes universitaires tunisiennes.</p>
+        </div>
+        <!-- Tuiles générées par main.js -->
+        <div id="tuiles-villes" class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3"></div>
+
+        <div class="bandeau-cta mt-5 text-center">
+          <h2 class="h3">Vous partagez un appartement ?</h2>
+          <p class="mb-4">Utilisez notre simulateur pour répartir équitablement le loyer et les charges.</p>
+          <a href="simulateur.html" class="btn btn-accent rounded-pill px-4 py-2">
+            <i class="bi bi-calculator me-1" aria-hidden="true"></i> Ouvrir le simulateur
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== PIED DE PAGE ===================== -->
+  <footer class="footer-lc">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <p class="logo-footer mb-2">Logi<span>Coloc</span></p>
+          <p class="mb-0">La plateforme de logement et de colocation pensée pour les étudiants en Tunisie.</p>
+        </div>
+        <nav class="col-6 col-lg-3" aria-label="Liens du pied de page">
+          <h2>Navigation</h2>
+          <ul>
+            <li><a href="annonces.html">Annonces</a></li>
+            <li><a href="simulateur.html">Simulateur</a></li>
+            <li><a href="favoris.html">Mes favoris</a></li>
+            <li><a href="contact.html">Contact &amp; FAQ</a></li>
+          </ul>
+        </nav>
+        <div class="col-6 col-lg-4">
+          <h2>Nous joindre</h2>
+          <ul>
+            <li><i class="bi bi-geo-alt me-2" aria-hidden="true"></i>Avenue Habib Bourguiba, Sousse</li>
+            <li><i class="bi bi-envelope me-2" aria-hidden="true"></i>contact@logicoloc.tn</li>
+            <li><i class="bi bi-telephone me-2" aria-hidden="true"></i>73 000 000</li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-bas text-center mb-0">© <span id="annee">2026</span> LogiColoc — Mini-projet universitaire. Photos : Unsplash.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts : Bootstrap puis scripts du site (ordre important) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/favoris.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
